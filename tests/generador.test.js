@@ -67,6 +67,7 @@ function violaciones(s, bloqueados = new Set()) {
     if (m.intencion === "reto") {
       if (f.modo !== "reto") v.push("foco de lucir en reto");
       if (f.nivel > m.nivel) v.push("foco de nivel mayor al pedido");
+      if (f.figura && !t.elemento && m.elementos !== "nunca") v.push("figura sin ser vivo");
       if (f.figura && t.elemento && !termino("elemento", t.elemento).animado) v.push("figura con elemento no animado");
     } else if (f.modo !== "lucir" && !f.tambienLucir) v.push("foco de reto en lucir");
     if (f.soporte === "piel" && m.soporte !== "piel") v.push("foco solo de piel en lienzo");
@@ -102,9 +103,11 @@ for (const soporte of ["lienzo", "piel"])
         COMBINACIONES.push({ soporte, intencion, nivel, densidad, elementos });
 
 test(N + " semillas por combinación de modos, sin errores de frase ni de reglas", () => {
-  let semilla = 1;
-  for (const modo of COMBINACIONES) {
-    const rng = mulberry32(semilla++);
+  // GERMEN_PARTE="1/4" corre solo una parte de las combinaciones, para repartirlas en paralelo.
+  const [parte, partes] = (process.env.GERMEN_PARTE || "1/1").split("/").map(Number);
+  for (const [indice, modo] of COMBINACIONES.entries()) {
+    if (indice % partes !== parte - 1) continue;
+    const rng = mulberry32(indice + 1);
     const recientes = [];
     const errores = new Map();
     for (let i = 0; i < N; i++) {
@@ -260,4 +263,24 @@ test("marchito solo en plantas y seres vivos; petrificado nunca en arquitectura"
     if (t.estado.id === "petrificado") { petrificados++; assert.notEqual(el.familia, "arquitectura-y-lugares", el.id); }
   }
   assert.ok(marchitos > 50 && petrificados > 50, marchitos + " / " + petrificados);
+});
+
+test("en Auto, un reto con figura siempre trae un ser vivo", () => {
+  const rng = mulberry32(37);
+  let figuras = 0, sinElemento = 0;
+  for (let i = 0; i < 10000; i++) {
+    const modo = { intencion: "reto", nivel: 1 + (i % 3), elementos: "auto" };
+    const s = G.generar(null, [], modo, rng);
+    if (termino("foco", s.terminos.foco).figura) {
+      figuras++;
+      assert.ok(s.terminos.elemento && termino("elemento", s.terminos.elemento).animado);
+      assert.ok(!/aplicado a una figura/.test(S.frase.construir(s)));
+    }
+    if (!s.terminos.elemento) {
+      sinElemento++;
+      const r = G.relanzarEje(s, "foco", [], modo, rng);
+      assert.ok(!r.terminos.elemento && !termino("foco", r.terminos.foco).figura, r.terminos.foco);
+    }
+  }
+  assert.ok(figuras > 1000 && sinElemento > 500, figuras + " / " + sinElemento);
 });

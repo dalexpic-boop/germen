@@ -239,6 +239,7 @@
     const a = ctx.ajustes;
     return S.foco.filter((f) => {
       if (f.soporte === "piel" && a.soporte !== "piel") return false;
+      if (f.figura && ctx.sinFigura) return false;
       if (a.intencion === "reto") return f.modo === "reto" && f.nivel === nivel;
       return f.modo === "lucir" || f.tambienLucir;
     });
@@ -323,6 +324,8 @@
       case "elemento": {
         if (a.elementos === "nunca") return false;
         if (a.elementos === "siempre") return true;
+        // Un reto con figura necesita un ser vivo que dibujar.
+        if (a.intencion === "reto" && puestos.foco && puestos.foco.t.figura) return true;
         const est = puestos.estilo && puestos.estilo.t;
         return rng() < cfg().probElementos[est ? est.probElementos : "media"];
       }
@@ -402,6 +405,8 @@
       ctx.tratamiento = elegirTratamiento(ctx, TRATAMIENTO.filter((e) => fijos[e]));
     }
     const estadoPrevio = prev.estado && prev.estado.en;
+    // Al tocar un chip no se agregan ejes: en Auto y sin elemento, el reto nuevo no pide figura.
+    ctx.sinFigura = !!soloEje && a.elementos === "auto" && !presente.elemento;
 
     for (const eje of EJES) {
       if (fijos[eje]) { presente[eje] = true; continue; }

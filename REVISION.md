@@ -24,3 +24,4 @@
 - **Político** pasa de concepto a universo ("Universo: política"): es un tema, no algo que un dibujo transmita. El concepto queda retirado del sorteo, pero las semillas guardadas que lo usan se leen igual.
 - **Marchito** solo sale con plantas y seres vivos (`soloEn` en `data/estados.js`). No sale con telaraña ni con árbol seco, que ya está marchito.
 - **Petrificado** no sale en arquitectura y lugares.
+- **Retos con figura en Auto:** siempre sale un ser vivo como elemento. "Aplicado a una figura humana o animal" queda solo para Elementos = Nunca (y para semillas guardadas antes de este cambio).

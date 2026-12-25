@@ -141,7 +141,7 @@ Todas las probabilidades viven en `config.js`. Valores iniciales:
 
 **Reto:**
 - El foco sale de las variables de reto (perspectiva, escorzo, pose, composición) del nivel elegido. Si no hay variantes compatibles, baja un nivel.
-- Si la variante tiene `figura: true`, el elemento principal debe ser animado: se resortea entre animados. Si no hay elemento (Elementos = Nunca, o en Auto no salió), la frase del reto agrega "aplicado a una figura humana o animal".
+- Si la variante tiene `figura: true`, el elemento principal debe ser animado: se resortea entre animados. En Auto, una variante con figura hace que siempre salga elemento; al tocar el chip del reto en una semilla sin elemento, solo se sortean variantes sin figura, para no agregar términos. Con Elementos = Nunca, la frase del reto agrega "aplicado a una figura humana o animal".
 - Las variantes con `soporte: "piel"` solo salen con soporte piel.
 - Las reglas de alcance "lucir" no aplican en reto.
 
