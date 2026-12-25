@@ -30,6 +30,8 @@
     probElementos: { alta: 0.9, media: 0.6, baja: 0.3 },
     secundarioContraste: 2 / 3,
     ventanaRecientes: 15,
-    factorRecientes: 0.25
+    factorRecientes: 0.25,
+    // Modo Raíz: con más peso, una familia sale antes en cada vuelta del mazo.
+    raizPesos: { animales: 3, objetos: 3, parejas: 3, tarot: 2, arquetipos: 2 }
   };
 })(typeof window !== "undefined" ? window : globalThis);

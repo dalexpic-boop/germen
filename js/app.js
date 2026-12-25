@@ -3,10 +3,13 @@
   "use strict";
   const S = window.SEMILLA;
   const G = S.generador;
+  const Z = S.raiz;
+  const EJES = ["raiz", "pose", ...G.EJES];
   const F = S.frase;
   const R = S.respaldo;
 
-  const CLAVES = { historial: "semilla.historial", ajustes: "semilla.ajustes", recientes: "semilla.recientes" };
+  const CLAVES = { historial: "semilla.historial", ajustes: "semilla.ajustes", recientes: "semilla.recientes",
+    mazo: "semilla.mazo" };
   const AJUSTES_INICIALES = { soporte: "lienzo", intencion: "lucir", nivel: 1, densidad: "escueta", elementos: "auto",
     tema: "sistema", ventana: S.config.ventanaRecientes };
 
@@ -27,6 +30,7 @@
     ajustes: Object.assign({}, AJUSTES_INICIALES, leer(CLAVES.ajustes, {})),
     recientes: leer(CLAVES.recientes, []),
     historial: leer(CLAVES.historial, []),
+    mazo: leer(CLAVES.mazo, []),
     semilla: null,
     bloqueos: new Set(),
     filtro: "todas",
@@ -59,12 +63,12 @@
   }
 
   // ---------- Chips ----------
-  const NOMBRE_EJE = { estilo: "estilo", color: "color", sombreado: "sombreado", linea: "línea",
+  const NOMBRE_EJE = { raiz: "elemento", pose: "pose", estilo: "estilo", color: "color", sombreado: "sombreado", linea: "línea",
     elemento: "elemento", secundario: "secundario", relacion: "relación", estado: "estado",
     concepto1: "concepto", concepto2: "concepto", par: "en tensión", universo: "universo",
     formato: "formato", zona: "zona" };
 
-  const LISTA = { estilo: S.estilos, color: S.color, sombreado: S.sombreado, linea: S.linea, foco: S.foco,
+  const LISTA = { raiz: S.raizElementos, pose: S.raizPoses, estilo: S.estilos, color: S.color, sombreado: S.sombreado, linea: S.linea, foco: S.foco,
     elemento: S.elementos, secundario: S.elementos, relacion: S.relaciones, estado: S.estados,
     concepto1: S.conceptos, concepto2: S.conceptos, par: S.pares, universo: S.universos,
     formato: S.formatos, zona: S.zonas };
@@ -96,7 +100,7 @@
     const ul = $("#chips");
     ul.textContent = "";
     if (!estado.semilla) return;
-    for (const eje of G.EJES) {
+    for (const eje of EJES) {
       const valor = estado.semilla.terminos[eje];
       if (valor == null) continue;
       const d = describir(eje, valor);
@@ -161,6 +165,9 @@
       });
     });
     $("#control-nivel").hidden = estado.ajustes.intencion !== "reto";
+    const raiz = estado.ajustes.intencion === "raiz";
+    $("#control-densidad").hidden = raiz;
+    $("#control-elementos").hidden = raiz;
     const n = +estado.ajustes.ventana;
     $("#ventana-valor").textContent = n;
     $("#ventana-texto").textContent = n;
@@ -174,8 +181,16 @@
     else delete document.documentElement.dataset.tema;
   }
 
+  function pintarMazo() {
+    const p = $("#mazo");
+    p.hidden = !(estado.semilla && estado.semilla.terminos.raiz);
+    p.textContent = estado.mazo.length + " de " + S.raizElementos.length;
+    p.setAttribute("aria-label", "Imágenes que ya salieron: " + p.textContent);
+  }
+
   function pintar(relanzado) {
     pintarFrase();
+    pintarMazo();
     pintarChips(relanzado);
     pintarBotones();
   }
@@ -183,10 +198,18 @@
   // ---------- Acciones ----------
   function cambios(antes, despues) {
     const s = new Set();
-    for (const eje of G.EJES) {
+    for (const eje of EJES) {
       if (JSON.stringify(antes ? antes.terminos[eje] : undefined) !== JSON.stringify(despues.terminos[eje])) s.add(eje);
     }
     return s;
+  }
+
+  // Raíz lleva su propio mazo; no toca los recientes de Lucir y Reto.
+  function sembrarRaiz(antes, bloqueos, ajustes) {
+    const r = Z.generar(antes, bloqueos, Object.assign({ mazo: estado.mazo }, ajustes), rng);
+    estado.semilla = r.semilla;
+    estado.mazo = r.mazo;
+    escribir(CLAVES.mazo, estado.mazo);
   }
 
   function generar() {
@@ -196,15 +219,22 @@
       return;
     }
     const bloqueos = antes ? [...estado.bloqueos] : [];
-    estado.semilla = G.generar(antes, bloqueos, modoGenerador(), rng);
+    const raiz = estado.ajustes.intencion === "raiz";
+    if (raiz) sembrarRaiz(antes, bloqueos, { soporte: estado.ajustes.soporte });
+    else estado.semilla = G.generar(antes, bloqueos, modoGenerador(), rng);
     for (const eje of [...estado.bloqueos]) if (estado.semilla.terminos[eje] == null) estado.bloqueos.delete(eje);
-    recordar(estado.semilla);
+    if (!raiz) recordar(estado.semilla);
     pintar(cambios(antes, estado.semilla));
   }
 
   function relanzarEje(eje) {
     if (!estado.semilla || estado.bloqueos.has(eje)) return;
     const antes = estado.semilla;
+    if (antes.terminos.raiz) {
+      sembrarRaiz(antes, [...estado.bloqueos], { soporte: antes.modo.soporte, soloEje: eje });
+      pintar(cambios(antes, estado.semilla));
+      return;
+    }
     // Relanzar un eje conserva el modo con el que se generó la semilla.
     const modo = Object.assign(modoGenerador(), antes.modo, { nivel: antes.modo.nivel || 1 });
     estado.semilla = G.relanzarEje(antes, eje, [...estado.bloqueos], modo, rng);
@@ -269,6 +299,7 @@
 
   function describirModo(m) {
     if (!m) return "";
+    if (m.intencion === "raiz") return "Raíz · " + m.soporte;
     return [m.intencion === "reto" ? "Reto nivel " + (m.nivel || 1) : "Lucir",
       m.soporte === "piel" ? "piel" : "lienzo", m.densidad].join(" · ");
   }

@@ -35,6 +35,7 @@
         <div class="control">
           <span class="etiqueta" id="et-intencion">Intención</span>
           <div class="segmento" role="radiogroup" aria-labelledby="et-intencion" data-ajuste="intencion">
+            <button role="radio" data-valor="raiz">Raíz</button>
             <button role="radio" data-valor="lucir">Lucir</button>
             <button role="radio" data-valor="reto">Reto</button>
           </div>
@@ -47,14 +48,14 @@
             <button role="radio" data-valor="3">3</button>
           </div>
         </div>
-        <div class="control">
+        <div class="control" id="control-densidad">
           <span class="etiqueta" id="et-densidad">Densidad</span>
           <div class="segmento" role="radiogroup" aria-labelledby="et-densidad" data-ajuste="densidad">
             <button role="radio" data-valor="escueta">Escueta</button>
             <button role="radio" data-valor="completa">Completa</button>
           </div>
         </div>
-        <div class="control">
+        <div class="control" id="control-elementos">
           <span class="etiqueta" id="et-elementos">Elementos</span>
           <div class="segmento" role="radiogroup" aria-labelledby="et-elementos" data-ajuste="elementos">
             <button role="radio" data-valor="auto">Auto</button>
@@ -65,6 +66,8 @@
       </div>
 
       <p class="frase" id="frase" aria-live="polite"></p>
+
+      <p class="mazo" id="mazo" hidden></p>
 
       <ul class="chips" id="chips" aria-label="Términos de la semilla"></ul>
 
@@ -144,8 +147,10 @@
   <script src="data/universos.js"></script>
   <script src="data/zonas.js"></script>
   <script src="data/reglas.js"></script>
+  <script src="data/raiz.js"></script>
   <script src="js/frase.js"></script>
   <script src="js/generador.js"></script>
+  <script src="js/raiz.js"></script>
   <script src="js/respaldo.js"></script>
   <script src="js/app.js"></script>
 </body>

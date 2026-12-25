@@ -97,9 +97,19 @@ Detalles fijados en la conversión:
 
 Controles independientes:
 - **Soporte:** Lienzo libre (por defecto) | Piel. Piel agrega la zona del cuerpo.
-- **Intención:** Lucir (por defecto) | Reto. Reto muestra un selector de **nivel 1 / 2 / 3**.
+- **Intención:** Raíz | Lucir (por defecto) | Reto. Reto muestra un selector de **nivel 1 / 2 / 3**.
 - **Densidad:** Escueta (por defecto) | Completa.
 - **Elementos:** Auto (por defecto) | Siempre | Nunca.
+
+## 6 bis. Modo Raíz
+
+Tercera intención, para calentar con imágenes básicas: tatuaje tradicional, tarot y arquetipos. Solo tiene tres variables, **elemento, pose y estilo** (más la zona, en piel). Densidad y Elementos se ocultan.
+
+- **Lista propia** en `data/raiz.js`: animales, objetos, arcanos mayores, arquetipos y parejas clásicas elegidas a mano. Seis estilos; tradicional pesa 3.
+- **Pose compatible:** cada elemento tiene un `grupo` que define qué poses admite (`raizGrupos`).
+- **Mazo:** ningún elemento se repite hasta que hayan salido todos. Se guarda en `semilla.mazo` y se muestra como "12 de 94". Al completar la vuelta se baraja. Con la pose bloqueada y sin elementos nuevos que la admitan, repite sin barajar.
+- **Frase:** "{elemento} {pose} [con {segundo}], en {estilo}. [Zona…]".
+- **Semilla:** `terminos` lleva `raiz`, `pose`, `estilo` y `zona`. No alimenta los recientes de Lucir y Reto.
 
 ## 7. Algoritmo de generación
 

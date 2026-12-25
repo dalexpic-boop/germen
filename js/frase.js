@@ -103,7 +103,25 @@
     return c.frase || c.texto;
   }
 
+  // Modo Raíz: "Una calavera de frente con una rosa, en tradicional."
+  function construirRaiz(t) {
+    const e = buscar(S.raizElementos, t.raiz);
+    const pose = buscar(S.raizPoses, t.pose);
+    const estilo = buscar(S.estilos, t.estilo);
+    const zona = buscar(S.zonas, t.zona);
+    if (!e) return "";
+    const textoPose = pose ? (pose.formas ? pose.formas[clave(e)] : pose.texto) : "";
+    // "con las alas abiertas y una serpiente", no "con… con…".
+    const con = e.con ? (textoPose.startsWith("con ") ? "y " : "con ") + e.con : "";
+    let f = unir([e.frase, textoPose, con]);
+    if (estilo) f += ", en " + (estilo.frase || estilo.texto);
+    f += ".";
+    if (zona) f += " Zona: " + zona.texto + " (" + zona.forma + ").";
+    return mayuscula(f);
+  }
+
   function construir(semilla) {
+    if (semilla.terminos.raiz) return construirRaiz(semilla.terminos);
     const r = resolver(semilla.terminos);
     const conceptos = [r.concepto1, r.concepto2].filter(Boolean).map(textoConcepto);
     const elementos = clausulaElementos(r);

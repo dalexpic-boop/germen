@@ -141,6 +141,9 @@ button:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 }
 .frase.vacia { color: var(--tenue); font-style: italic; }
 
+/* ---------- Mazo de Raíz ---------- */
+.mazo { margin: 0 2px 12px; font-size: 0.82rem; color: var(--tenue); font-variant-numeric: tabular-nums; }
+
 /* ---------- Chips ---------- */
 .chips {
   list-style: none;
