@@ -238,7 +238,7 @@
   function pozoFoco(ctx, nivel) {
     const a = ctx.ajustes;
     return S.foco.filter((f) => {
-      if (f.soporte === "piel" && a.soporte !== "piel") return false;
+      if (f.soporte && f.soporte !== a.soporte) return false;
       if (f.figura && ctx.sinFigura) return false;
       if (a.intencion === "reto") return f.modo === "reto" && f.nivel === nivel;
       return f.modo === "lucir" || f.tambienLucir;

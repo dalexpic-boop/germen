@@ -70,7 +70,7 @@ function violaciones(s, bloqueados = new Set()) {
       if (f.figura && !t.elemento && m.elementos !== "nunca") v.push("figura sin ser vivo");
       if (f.figura && t.elemento && !termino("elemento", t.elemento).animado) v.push("figura con elemento no animado");
     } else if (f.modo !== "lucir" && !f.tambienLucir) v.push("foco de reto en lucir");
-    if (f.soporte === "piel" && m.soporte !== "piel") v.push("foco solo de piel en lienzo");
+    if (f.soporte && f.soporte !== m.soporte) v.push("foco de otro soporte");
   }
   if (m.soporte === "piel" && !t.zona) v.push("piel sin zona");
   if (m.soporte !== "piel" && t.zona) v.push("zona en lienzo");

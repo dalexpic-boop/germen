@@ -152,7 +152,7 @@ test("foco: variables conocidas, niveles completos en reto", () => {
     assert.ok(variables.has(f.variable), f.id);
     assert.ok(f.modo === "lucir" || f.modo === "reto", f.id);
     if (f.modo === "reto") assert.ok([1, 2, 3].includes(f.nivel), f.id);
-    if (f.soporte !== undefined) assert.equal(f.soporte, "piel", f.id);
+    if (f.soporte !== undefined) assert.ok(["piel", "lienzo"].includes(f.soporte), f.id);
   }
   for (const v of ["perspectiva", "escorzo", "pose", "composicion"]) {
     for (const n of [1, 2, 3]) {

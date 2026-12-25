@@ -70,7 +70,7 @@ Campos por tipo:
 - **Elemento:** `genero`: "m" | "f"; `numero`: "s" | "p"; `plural` (forma plural sin artículo); `articulo` (opcional, para forzar, por ejemplo "un" en "un hacha"); `animado`: boolean.
 - **Estado:** `formas`: { m, f, mp, fp }; `excluir`: { familias: [], ids: [] }; `soloEn` (opcional): { familias: [], ids: [] }, el estado solo sale con esos elementos.
 - **Relación:** `plantilla`; `requiere`: { A?: "animado", B?: { familias?: [], ids?: [] } }. B cumple si está en alguna de las familias o de los ids.
-- **Foco:** `variable`; `modo`: "lucir" | "reto"; `nivel`: 1 | 2 | 3 (solo reto y composición); `figura`: boolean; `soporte`: "piel" (opcional, si solo aplica a piel).
+- **Foco:** `variable`; `modo`: "lucir" | "reto"; `nivel`: 1 | 2 | 3 (solo reto y composición); `figura`: boolean; `soporte`: "piel" | "lienzo" (opcional, si solo aplica a ese soporte).
 - **Universo:** `sub` (arreglo opcional de { id, texto, frase }); `fraseSub` (plantilla).
 - **Zona:** `forma`.
 - **Regla:** { `alcance`: "siempre" | "lucir", `a`: selector, `b`: selector }. Un selector identifica un término por eje, id, familia o subnivel.
@@ -142,7 +142,7 @@ Todas las probabilidades viven en `config.js`. Valores iniciales:
 **Reto:**
 - El foco sale de las variables de reto (perspectiva, escorzo, pose, composición) del nivel elegido. Si no hay variantes compatibles, baja un nivel.
 - Si la variante tiene `figura: true`, el elemento principal debe ser animado: se resortea entre animados. En Auto, una variante con figura hace que siempre salga elemento; al tocar el chip del reto en una semilla sin elemento, solo se sortean variantes sin figura, para no agregar términos. Con Elementos = Nunca, la frase del reto agrega "aplicado a una figura humana o animal".
-- Las variantes con `soporte: "piel"` solo salen con soporte piel.
+- Las variantes con `soporte` solo salen con ese soporte (la curva S, en piel; el ojo de pez, en lienzo).
 - Las reglas de alcance "lucir" no aplican en reto.
 
 **Reglas:** después de sortear, se validan todas las reglas aplicables. Si una falla, se resortea el término no bloqueado más reciente del conflicto. Si ambos están bloqueados, se respeta el bloqueo y se ignora la regla para esa semilla.

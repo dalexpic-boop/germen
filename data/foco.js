@@ -78,7 +78,7 @@
     {id: "perspectiva-vista-cenital", texto: "vista cenital", familia: "perspectiva", variable: "perspectiva", modo: "reto", nivel: 2},
     {id: "perspectiva-tres-puntos-de-fuga", texto: "tres puntos de fuga", familia: "perspectiva", variable: "perspectiva", modo: "reto", nivel: 3},
     {id: "perspectiva-ojo-de-gusano-extremo", texto: "ojo de gusano extremo", familia: "perspectiva", variable: "perspectiva", modo: "reto", nivel: 3},
-    {id: "perspectiva-perspectiva-curvilinea-de-ojo-de-pez", texto: "curvilínea de ojo de pez", familia: "perspectiva", variable: "perspectiva", modo: "reto", nivel: 3},
+    {id: "perspectiva-perspectiva-curvilinea-de-ojo-de-pez", texto: "curvilínea de ojo de pez", familia: "perspectiva", variable: "perspectiva", modo: "reto", nivel: 3, soporte: "lienzo"},
     {id: "escorzo-objeto-alargado-apuntando-al-espectador-espada", texto: "objeto alargado apuntando al espectador (espada, catalejo, cañón)", familia: "escorzo", variable: "escorzo", modo: "reto", nivel: 1},
     {id: "escorzo-objeto-circular-visto-en-angulo-convertido", texto: "objeto circular visto en ángulo, convertido en elipse (escudo, reloj, rueda)", familia: "escorzo", variable: "escorzo", modo: "reto", nivel: 1},
     {id: "escorzo-brazo-o-pata-extendida-hacia-el", texto: "brazo o pata extendida hacia el espectador", familia: "escorzo", variable: "escorzo", modo: "reto", nivel: 2, figura: true},
