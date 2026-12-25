@@ -68,7 +68,7 @@ Campos comunes de un término:
 Campos por tipo:
 - **Estilo:** `probElementos`: "alta" | "media" | "baja".
 - **Elemento:** `genero`: "m" | "f"; `numero`: "s" | "p"; `plural` (forma plural sin artículo); `articulo` (opcional, para forzar, por ejemplo "un" en "un hacha"); `animado`: boolean.
-- **Estado:** `formas`: { m, f, mp, fp }; `excluir`: { familias: [], ids: [] }.
+- **Estado:** `formas`: { m, f, mp, fp }; `excluir`: { familias: [], ids: [] }; `soloEn` (opcional): { familias: [], ids: [] }, el estado solo sale con esos elementos.
 - **Relación:** `plantilla`; `requiere`: { A?: "animado", B?: { familias?: [], ids?: [] } }. B cumple si está en alguna de las familias o de los ids.
 - **Foco:** `variable`; `modo`: "lucir" | "reto"; `nivel`: 1 | 2 | 3 (solo reto y composición); `figura`: boolean; `soporte`: "piel" (opcional, si solo aplica a piel).
 - **Universo:** `sub` (arreglo opcional de { id, texto, frase }); `fraseSub` (plantilla).

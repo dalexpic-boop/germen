@@ -113,6 +113,10 @@ test("estados: cuatro formas y exclusiones que apuntan a datos reales", () => {
     for (const k of ["m", "f", "mp", "fp"]) assert.ok(textoLimpio(e.formas[k]), e.id + "." + k);
     for (const f of e.excluir.familias) assert.ok(familias.has(f), e.id + ": familia " + f);
     for (const i of e.excluir.ids) assert.ok(ids.has(i), e.id + ": id " + i);
+    if (e.soloEn) {
+      for (const f of e.soloEn.familias) assert.ok(familias.has(f), e.id + ": soloEn familia " + f);
+      for (const i of e.soloEn.ids) assert.ok(ids.has(i), e.id + ": soloEn id " + i);
+    }
   }
   const est = (id) => S.estados.find((e) => e.id === id);
   assert.deepEqual(est("cubierto-de-musgo").formas,

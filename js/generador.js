@@ -166,6 +166,8 @@
   }
 
   function excluye(estado, el) {
+    const s = estado.soloEn;
+    if (s && !s.familias.includes(el.familia) && !s.ids.includes(el.id)) return true;
     return estado.excluir.familias.includes(el.familia) || estado.excluir.ids.includes(el.id);
   }
 

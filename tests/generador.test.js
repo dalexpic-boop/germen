@@ -59,6 +59,7 @@ function violaciones(s, bloqueados = new Set()) {
     const e = termino("estado", t.estado);
     const el = termino("elemento", t.estado.en === "B" ? t.secundario : t.elemento);
     if (!el) v.push("estado sin elemento");
+    else if (e.soloEn && !e.soloEn.familias.includes(el.familia) && !e.soloEn.ids.includes(el.id)) v.push("estado fuera de soloEn: " + e.id + " en " + el.id);
     else if (e.excluir.familias.includes(el.familia) || e.excluir.ids.includes(el.id)) v.push("estado excluido: " + e.id + " en " + el.id);
   }
   if (t.foco) {
@@ -246,4 +247,17 @@ test("los términos retirados no se sortean, pero las semillas guardadas los con
   const guardada = { modo: { intencion: "lucir" }, terminos: { estilo: "polinesio", concepto1: "politico", linea: "sketch" } };
   assert.match(S.frase.construir(guardada), /^Lo político, en polinesio/);
   assert.equal(G.generar(guardada, ["concepto1"], {}, rng).terminos.concepto1, "politico");
+});
+
+test("marchito solo en plantas y seres vivos; petrificado nunca en arquitectura", () => {
+  const rng = mulberry32(31);
+  let marchitos = 0, petrificados = 0;
+  for (let i = 0; i < 30000; i++) {
+    const t = G.generar(null, [], { densidad: "completa", elementos: "siempre" }, rng).terminos;
+    if (!t.estado) continue;
+    const el = termino("elemento", t.estado.en === "B" ? t.secundario : t.elemento);
+    if (t.estado.id === "marchito") { marchitos++; assert.ok(el.animado || el.familia === "botanica" || el.id === "trebol-de-cuatro-hojas" || el.id === "coral", el.id); }
+    if (t.estado.id === "petrificado") { petrificados++; assert.notEqual(el.familia, "arquitectura-y-lugares", el.id); }
+  }
+  assert.ok(marchitos > 50 && petrificados > 50, marchitos + " / " + petrificados);
 });

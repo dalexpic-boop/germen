@@ -22,3 +22,5 @@
 ## Ajustes después de usar la app (24-12-2026)
 
 - **Político** pasa de concepto a universo ("Universo: política"): es un tema, no algo que un dibujo transmita. El concepto queda retirado del sorteo, pero las semillas guardadas que lo usan se leen igual.
+- **Marchito** solo sale con plantas y seres vivos (`soloEn` en `data/estados.js`). No sale con telaraña ni con árbol seco, que ya está marchito.
+- **Petrificado** no sale en arquitectura y lugares.
