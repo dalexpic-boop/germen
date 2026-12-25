@@ -25,3 +25,4 @@
 - **Marchito** solo sale con plantas y seres vivos (`soloEn` en `data/estados.js`). No sale con telaraña ni con árbol seco, que ya está marchito.
 - **Petrificado** no sale en arquitectura y lugares.
 - **Retos con figura en Auto:** siempre sale un ser vivo como elemento. "Aplicado a una figura humana o animal" queda solo para Elementos = Nunca (y para semillas guardadas antes de este cambio).
+- **Color contra negro:** "línea de color" no sale con "solo negro", "negro y gris", blackwork ni criminal ruso, en ningún modo. "Dos fuentes de luz de distinto color" tampoco, ni con "acento único". "Línea de color" con "acento único" sí se permite: la línea es el acento.

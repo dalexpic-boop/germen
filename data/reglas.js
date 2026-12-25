@@ -15,6 +15,10 @@
     {alcance: "lucir", a: {eje: "estilo", ids: ["tradicional"]}, b: {eje: "linea", ids: ["fina", "punteada", "inexistente"]}, id: "regla-11"},
     {alcance: "lucir", a: {eje: "estilo", ids: ["realismo"]}, b: {eje: "linea", ids: ["gruesa"]}, id: "regla-12"},
     {alcance: "lucir", a: {eje: "estilo", ids: ["realismo"]}, b: {eje: "sombreado", ids: ["sin-sombra", "solidos"]}, id: "regla-13"},
-    {alcance: "lucir", a: {eje: "estilo", ids: ["minimalista"]}, b: {eje: "sombreado", ids: ["achurado-cruzado", "semitono", "degradado-suave"]}, id: "regla-14"}
+    {alcance: "lucir", a: {eje: "estilo", ids: ["minimalista"]}, b: {eje: "sombreado", ids: ["achurado-cruzado", "semitono", "degradado-suave"]}, id: "regla-14"},
+    {alcance: "siempre", a: {eje: "linea", ids: ["de-color"]}, b: {eje: "color", ids: ["solo-negro", "negro-y-gris"]}, id: "regla-15"},
+    {alcance: "siempre", a: {eje: "linea", ids: ["de-color"]}, b: {eje: "estilo", ids: ["blackwork", "criminal-ruso"]}, id: "regla-16"},
+    {alcance: "siempre", a: {eje: "foco", ids: ["luz-dos-fuentes-de-luz-de-distinto"]}, b: {eje: "color", ids: ["solo-negro", "negro-y-gris", "acento-unico"]}, id: "regla-17"},
+    {alcance: "siempre", a: {eje: "foco", ids: ["luz-dos-fuentes-de-luz-de-distinto"]}, b: {eje: "estilo", ids: ["blackwork", "criminal-ruso"]}, id: "regla-18"}
   ];
 })(typeof window !== "undefined" ? window : globalThis);

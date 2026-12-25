@@ -284,3 +284,15 @@ test("en Auto, un reto con figura siempre trae un ser vivo", () => {
   }
   assert.ok(figuras > 1000 && sinElemento > 500, figuras + " / " + sinElemento);
 });
+
+test("nada de color en dibujos en negro: línea de color y luces de color", () => {
+  const rng = mulberry32(41);
+  let lineas = 0, luces = 0;
+  for (let i = 0; i < 40000; i++) {
+    const t = G.generar(null, [], { densidad: "completa", intencion: i % 2 ? "lucir" : "reto", nivel: 2 }, rng).terminos;
+    const enNegro = ["solo-negro", "negro-y-gris"].includes(t.color) || ["blackwork", "criminal-ruso"].includes(t.estilo);
+    if (t.linea === "de-color") { lineas++; assert.ok(!enNegro, t.estilo + " / " + t.color); }
+    if (t.foco === "luz-dos-fuentes-de-luz-de-distinto") { luces++; assert.ok(!enNegro && t.color !== "acento-unico", t.estilo + " / " + t.color); }
+  }
+  assert.ok(lineas > 500 && luces > 50, lineas + " / " + luces);
+});
