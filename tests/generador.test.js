@@ -234,3 +234,16 @@ test("«enroscado en» solo sale con secundarios flexibles", () => {
   }
   assert.ok(vistos > 0);
 });
+
+test("los términos retirados no se sortean, pero las semillas guardadas los conservan", () => {
+  assert.ok(S.conceptos.find((c) => c.id === "politico").retirado);
+  assert.ok(S.universos.some((u) => u.id === "politica"));
+  const rng = mulberry32(29);
+  for (let i = 0; i < 20000; i++) {
+    const t = G.generar(null, [], { densidad: "completa" }, rng).terminos;
+    assert.ok(t.concepto1 !== "politico" && t.concepto2 !== "politico");
+  }
+  const guardada = { modo: { intencion: "lucir" }, terminos: { estilo: "polinesio", concepto1: "politico", linea: "sketch" } };
+  assert.match(S.frase.construir(guardada), /^Lo político, en polinesio/);
+  assert.equal(G.generar(guardada, ["concepto1"], {}, rng).terminos.concepto1, "politico");
+});

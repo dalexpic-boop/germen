@@ -12,6 +12,7 @@
     {id: "amuletos-y-talismanes", texto: "amuletos y talismanes", familia: "universo"},
     {id: "naturaleza", texto: "naturaleza", familia: "universo"},
     {id: "historia-natural", texto: "historia natural", familia: "universo"},
+    {id: "politica", texto: "política", familia: "universo"},
     {id: "cultura-pop", texto: "cultura pop", familia: "universo"},
     {id: "subculturas", texto: "subculturas", familia: "universo"},
     {id: "puzzles", texto: "puzzles", familia: "universo"},

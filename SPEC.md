@@ -63,6 +63,7 @@ Campos comunes de un término:
 - `familia` (slug)
 - `peso` (número, por defecto 1)
 - `tags` (arreglo opcional)
+- `retirado` (opcional, `true`): ya no se sortea, pero se conserva para leer las semillas guardadas. Hoy aplica solo a conceptos
 
 Campos por tipo:
 - **Estilo:** `probElementos`: "alta" | "media" | "baja".

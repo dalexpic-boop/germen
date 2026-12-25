@@ -1,6 +1,6 @@
 // Service worker: caché "cache-first" de todos los archivos (SPEC.md §11).
 // VERSION la calcula tools/version.js a partir del contenido; no la edites a mano.
-const VERSION = "5bfd25328c";
+const VERSION = "a9f06be134";
 const CACHE = "germen-" + VERSION;
 
 const ARCHIVOS = [

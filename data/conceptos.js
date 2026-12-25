@@ -104,7 +104,7 @@
     {id: "libertad", texto: "libertad", familia: "libertad-y-causa"},
     {id: "rebeldia", texto: "rebeldía", familia: "libertad-y-causa"},
     {id: "patriotismo", texto: "patriotismo", familia: "libertad-y-causa"},
-    {id: "politico", texto: "político", frase: "lo político", familia: "libertad-y-causa"},
+    {id: "politico", texto: "político", frase: "lo político", familia: "libertad-y-causa", retirado: true},
     {id: "sabiduria", texto: "sabiduría", familia: "saber-y-fe"},
     {id: "conocimiento", texto: "conocimiento", familia: "saber-y-fe"},
     {id: "curiosidad", texto: "curiosidad", familia: "saber-y-fe"},

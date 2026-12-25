@@ -14,7 +14,11 @@
 ## Aceptado como se propuso
 
 - **Plurales de por sí agregados:** raíces, labios, tijeras, boleadoras.
-- **Adjetivos como concepto:** lo infantil, lo tétrico, lo lúgubre, lo onírico, lo etéreo, lo político, lo artificial, lo espiritual, lo infinito.
+- **Adjetivos como concepto:** lo infantil, lo tétrico, lo lúgubre, lo onírico, lo etéreo, lo artificial, lo espiritual, lo infinito.
 - **Compuestos en masculino plural:** "un cerdo y un gallo dorados", "una pluma y un tintero oxidados"; "unas máscaras de comedia y tragedia doradas".
 - **Reglas nuevas:** carta de tarot, vitral y moneda no salen a la vez como elemento y como formato.
 - **Chips:** los movimientos artísticos se muestran sin artículo ("art nouveau"); la frase lo conserva.
+
+## Ajustes después de usar la app (24-12-2026)
+
+- **Político** pasa de concepto a universo ("Universo: política"): es un tema, no algo que un dibujo transmita. El concepto queda retirado del sorteo, pero las semillas guardadas que lo usan se leen igual.

@@ -242,6 +242,15 @@
     });
   }
 
+  // Los términos retirados no se sortean, pero siguen en los datos para que las
+  // semillas guardadas que los usan se lean igual.
+  const cacheVigentes = new WeakMap();
+  function vigentes(lista) {
+    let v = cacheVigentes.get(lista);
+    if (!v) { v = lista.filter((t) => !t.retirado); cacheVigentes.set(lista, v); }
+    return v;
+  }
+
   // Sortea un valor compatible para el eje. evitar: id a evitar si hay alternativa.
   function sortear(eje, puestos, ctx, evitar) {
     const intentar = (pool) => {
@@ -278,7 +287,7 @@
     if (eje === "relacion") {
       return intentar(S.relaciones) || { t: porId("relacion", "con") };
     }
-    return intentar(listaDe(eje));
+    return intentar(vigentes(listaDe(eje)));
   }
 
   // Completa sub (universo) o en (estado). Con exigir, devuelve null si no hay
